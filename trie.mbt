@@ -31,10 +31,8 @@ pub fn[A] Trie::add(self : Self[A], path : String, value : A) -> Trie[A] {
     match xs {
       ([] : StringView) => Trie::{ ..trie, value: Some(value), }
       [x, .. xs] => {
-        let subtree = trie.forks
-          .get(x)
-          .unwrap_or_else(() => { value: None, forks: @immut/sorted_map.new(), })
-        { ..trie, forks: trie.forks.add(x, aux(xs, subtree)), }
+        let subtree = trie.forks.get(x).unwrap_or_else(Trie::empty)
+        { ..trie, forks: trie.forks.insert(x, aux(xs, subtree)), }
       }
     }
   }
@@ -45,12 +43,12 @@ pub fn[A] Trie::add(self : Self[A], path : String, value : A) -> Trie[A] {
 ///|
 #deprecated("Use Trie::empty instead")
 pub fn[A] empty() -> Trie[A] {
-  Trie::{ value: None, forks: @immut/sorted_map.new(), }
+  Trie::empty()
 }
 
 ///|
 pub fn[A] Trie::empty() -> Trie[A] {
-  Trie::{ value: None, forks: @immut/sorted_map.new(), }
+  Trie::{ value: None, forks: @immut/sorted_map.SortedMap::empty(), }
 }
 
 ///|
